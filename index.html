@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- allow pinch zoom -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Constellation UI</title>
+
+<style>
+
+/* ===== FONT ===== */
+@font-face {
+  font-family: "hywen";
+  src: url("hywenhei.ttf");
+}
+
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: black;
+}
+
+/* ===== STAGE (16:9 LOCK) ===== */
+.stage {
+  position: relative;
+
+  width: 100vw;
+  height: calc(100vw * 9 / 16);
+
+  max-height: 100vh;
+  max-width: calc(100vh * 16 / 9);
+
+  margin: auto;
+}
+
+/* ===== IMAGE ===== */
+.bg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ===== TEXT ===== */
+.const {
+  position: absolute;
+  font-family: "hywen", serif;
+  color: #e8f5e9;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+
+  /* matches raster text: 32px at 1920px stage width */
+  font-size: 1.667vw;
+
+  transform: translateY(-50%);
+  transition: 0.2s ease;
+}
+
+/* glow */
+.const:hover {
+  color: white;
+  text-shadow:
+    0 0 4px #7CFF9E,
+    0 0 10px #7CFF9E,
+    0 0 18px #7CFF9E;
+}
+
+/* ===== POSITIONS (aligned to baked text in bg.jpg, 1920x1080) ===== */
+.c1 { top: 25.463%; right: 9.115%; }
+.c2 { top: 35.741%; right: 5.990%; }
+.c3 { top: 46.019%; right: 4.115%; }
+.c4 { top: 56.296%; right: 4.010%; }
+.c5 { top: 66.852%; right: 5.990%; }
+.c6 { top: 77.037%; right: 9.688%; }
+
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+  <img src="bg.jpg" class="bg">
+
+  <a class="const c1">Constellation 1</a>
+  <a class="const c2">Constellation 2</a>
+  <a class="const c3">Constellation 3</a>
+  <a class="const c4">Constellation 4</a>
+  <a class="const c5">Constellation 5</a>
+  <a class="const c6">Constellation 6</a>
+</div>
+
+</body>
+</html>
